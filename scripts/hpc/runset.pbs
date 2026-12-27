@@ -1,0 +1,28 @@
+#!/bin/bash
+# upes-hpc worker (CPU, queue workq). Submitted ONLY through tools/hpc/pi_hpc.py:
+#   pi_hpc.py push --paper tone-support-fairness-01 --snapshot        -> code-<sha>/
+#   pi_hpc.py submit --paper tone-support-fairness-01 --code code-<sha> \
+#       --pbs scripts/hpc/runset.pbs --queue workq --tag tsf-pilot --var SET=pilot,TSF_COMMIT=<sha>,TSF_DIRTY=false
+# SET=pilot    -> configs/pilot/*.yaml configs/gate/*.yaml   (non-decisional)
+# SET=campaign -> configs/campaign/*.yaml (refused by tsf.run unless TSF_STAMPED_REVISION is passed)
+# One core per config, NCPUS configs at a time; resumable (completed configs are skipped).
+#PBS -l select=1:ncpus=5:mem=12gb
+#PBS -l walltime=02:00:00
+set -uo pipefail
+cd "${PI_CODE:-$PI_ROOT/code}"
+VENV=${TSF_VENV:-$HOME/ai-agent-workspace/venvs/legacy34-py311}
+source "$VENV/bin/activate"
+export PYTHONPATH="$PWD/src" TSF_EXECUTOR=upes-hpc TSF_TABLE_DIR="$PI_ROOT/data/prepared" PI_ACCOUNT=${PI_ACCOUNT:-$USER}
+NC=${NCPUS:-5}
+LOG="$PI_ROOT/logs/${PI_TAG:-runset}-${PBS_JOBID%%.*}"; mkdir -p "$LOG"
+{ echo "job $PBS_JOBID on $(hostname) at $(date -Is) account $PI_ACCOUNT commit ${TSF_COMMIT:-?} dirty ${TSF_DIRTY:-?} SET=$SET NCPUS=$NC code $PWD"
+  python -c "import sys,numpy,scipy,sklearn,yaml,torch;print(sys.version.split()[0],numpy.__version__,scipy.__version__,sklearn.__version__,yaml.__version__,torch.__version__)"; } > "$LOG/env.txt" 2>&1
+case "$SET" in
+  pilot)    CFGS=$(ls configs/pilot/*.yaml configs/gate/*.yaml) ;;
+  campaign) CFGS=$(ls configs/campaign/*.yaml) ;;
+  *) echo "unknown SET=$SET" >> "$LOG/env.txt"; exit 2 ;;
+esac
+bash scripts/run_all.sh python "$PI_ROOT/runs" "$NC" $CFGS > "$LOG/run_all.log" 2>&1
+rc=$?
+echo "finished $(date -Is) rc=$rc" >> "$LOG/env.txt"
+exit $rc
