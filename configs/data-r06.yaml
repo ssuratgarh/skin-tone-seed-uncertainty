@@ -1,0 +1,24 @@
+# Revision 06 descriptor tables (data/prepare_r06.py): MRA-MIDAS, Stanford release (Redivis dpx2-44ejgtftb v1.0,
+# doi:10.71718/15nz-jv40; Stanford University School of Medicine Dataset Research Use Terms: non-commercial research,
+# no redistribution, no derivative works leave runs_root). Read in place from Pipeline-Auto (read-only).
+# Every value here changes a table hash. Decisions: D-025 (P1-identify/midas/midas-check.md).
+midas:
+  dir: ${TSF_DATA}/mra-midas
+  release_csv_sha256: ee26aabdf6518882a12afc98e7a762e25ee84f912f15e8f426e713634433e881
+  index_csv_sha256: f20a43474421f0aba642618346cbb9f6107a5e25117356abd0cee9c2b0e8e623
+  acquisitions: ["6in", "1ft"]          # the clinical photographs at 15 cm and 30 cm
+  # PAD-UFES-20's class rule transferred (D-025): + = BCC, SCC, SCC in situ, melanoma (incl. in situ)
+  positive_path: ["malignant- bcc", "malignant- scc", "malignant- sccis", "malignant- melanoma"]
+  negative_path: ["benign-melanocytic nevus", "benign-other", "benign-seborrheic keratosis", "malignant- ak",
+                  "benign-dermatofibroma", "benign-hemangioma", "benign-fibrous papule",
+                  "other- melanocytic lesion, possible re-excision (severe, spitz, aimp)",
+                  "melanocytic tumor, possible re-excision (severe, spitz, aimp)",
+                  "other- non-neoplastic, inflammatory, infectious"]
+  excluded_path: ["malignant- other"]
+# MONET: the sibling paper's pinned extractor (read-only use of its code and weights; revision 04's R04-4)
+monet:
+  sibling_code: ${TSF_COMPANION_CODE}
+  sibling_config: configs/data-r04.yaml
+  python: ${TSF_COMPANION_RUNS}/venv-monet/bin/python
+threads: 4
+batch: 32

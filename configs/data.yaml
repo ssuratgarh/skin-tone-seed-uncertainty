@@ -1,0 +1,13 @@
+# Descriptor table build (data/prepare.py). Every value here changes the table hash.
+dataset: PAD-UFES-20
+upstream: "Mendeley Data, doi:10.17632/zr7vgbcyr2.1 (version 1), https://data.mendeley.com/datasets/zr7vgbcyr2/1"
+licence: "CC BY 4.0 (as stated on the Mendeley Data record)"
+source_dir: ${TSF_DATA}/pad-ufes-20
+metadata: metadata.csv
+# SHA-256 published by the Mendeley Data record (Auto source-info-20261022/pad-image-files.json)
+zips:
+  imgs_part_1.zip: 0ab44f60938bf57445e12f518a8878954cc734e6b0aec6d01194e2d26b4b2dca
+  imgs_part_2.zip: e2d9a3cbd58e823f5ae33163c48643e7d1b54ae3f9e145f01f8e9f16a363a60b
+  imgs_part_3.zip: ecc4ef10143a43e1d01cb736773148607a78b530417eb76f2c38ad24bf5d0d2c
+threads: 1
+batch: 32

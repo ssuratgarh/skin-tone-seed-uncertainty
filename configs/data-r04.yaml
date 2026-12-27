@@ -1,0 +1,26 @@
+# Revision 04 descriptor tables (data/prepare_r04.py). Every value here changes a table hash.
+# Cells: source x representation. pad-resnet is revision 03's own table (configs/data.yaml), unchanged.
+pad_resnet_dir: ${TSF_RUNS}/prepared
+pad_resnet_table_sha256: 214ac2f81f85f871e52e4044a29ec6bbeac20bedbd5c01b4db673639ba737176
+# MONET (CLIP ViT-L/14, 768-d) tables built and verified by the sibling paper dermatology-error-weight-stability-01
+# (its datasets.md, Revision 04; Hugging Face suinleelab/monet commit 1d1efd0b8d61bde82cde22d2e93c28d73441f29e,
+# CC BY-NC-SA 4.0). Read in place, read-only; rows re-ordered here to this paper's manifests by image id.
+monet:
+  pad_dir: ${TSF_COMPANION_RUNS}/prepared-r04-pad
+  pad_features_sha256: 980b9af7645ea3e493c5d4226d53c99734f6ac11e29929e6f2eba36fed4a6706
+  pad_records_sha256: eff5e315a2cf863bf53c6d3606aa6a596e3ce2d1f9356d68b71878d54979fab1
+  hiba_dir: ${TSF_COMPANION_RUNS}/prepared-r04-hiba
+  hiba_features_sha256: 055cedab8eff0d465066a1034be322b84dd7a3a07ef7a560741346df3e69ae8a
+  hiba_records_sha256: b05e292966062556879b4622f52e386ed441feb8c5f1d435c2e5c0d5b30e902d
+# HIBA: Hospital Italiano de Buenos Aires skin lesion images (2019-2022), ISIC Archive collection 251,
+# DOI 10.34970/587329, CC BY 4.0; Ricci Lara et al., Sci. Data 10:712 (2023). Dermoscopic images only (the
+# sibling's curation: 1,270 of 1,616; the 346 clinical images are a different modality).
+hiba:
+  images_dir: ${TSF_COMPANION_RUNS}/data/hiba/images
+  manifest: ${TSF_COMPANION_RUNS}/data/hiba/manifest.csv
+  manifest_sha256: 40f4e55a3165f0d62ef86f64c448a6e1df1b1170058be029f186d6bb67e8156f
+  metadata_dir: ${TSF_RUNS}/data/hiba-isic251
+  # PAD's target rule transferred (the sibling's A.3): y = 1 iff diagnosis_3 is one of these
+  positive_diagnosis_3: ["Basal cell carcinoma", "Squamous cell carcinoma, NOS", "Melanoma, NOS"]
+threads: 4
+batch: 32
