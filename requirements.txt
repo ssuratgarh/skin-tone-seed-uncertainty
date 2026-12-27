@@ -1,0 +1,16 @@
+# Local environment (executor cpu-only, Python 3.14): the shared legacy34-cpu freeze plus torch.
+# The descriptor table was built with exactly these pins (torch/torchvision define the descriptors;
+# Pillow decodes the PNGs). Head fits on upes-hpc run in ~/ai-agent-workspace/venvs/legacy34-py311
+# (Python 3.11, numpy 2.4.6, scipy 1.17.1, scikit-learn 1.9.1, PyYAML 6.0.3, torch 2.6.0+cu124 run on CPU);
+# every run.json records the packages it actually ran with.
+numpy==2.5.4
+scipy==1.18.1
+scikit-learn==1.9.1
+pandas==3.1.0
+pillow==13.0.0
+PyYAML==6.0.3
+joblib==1.6.0
+threadpoolctl==3.7.0
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.13.0+cpu
+torchvision==0.28.0+cpu

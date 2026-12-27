@@ -1,0 +1,27 @@
+# Full dependency lock (OB-65): the exact set observed in the clean container of 2026-12-17
+# (docker.io/library/python@sha256:fdf871d39d588d384e803adde1436664fd3edef1edee65e75385d6336ab6f55b, Python 3.14.11),
+# where every revision-06 run and table reproduced bit-identically. requirements.txt keeps the direct pins.
+# Use: pip install -r requirements.lock.txt
+cloudpickle==3.1.3
+filelock==4.6.1
+fsspec==2026.9.0
+Jinja2==3.1.6
+joblib==1.6.0
+MarkupSafe==3.0.4
+mpmath==1.3.0
+narwhals==2.31.0
+networkx==3.7
+numpy==2.5.4
+pandas==3.1.0
+pillow==13.0.0
+python-dateutil==4.0.0
+PyYAML==6.0.3
+scikit-learn==1.9.1
+scipy==1.18.1
+setuptools==84.2.1
+sympy==1.14.0
+threadpoolctl==3.7.0
+torch==2.13.0+cpu
+torchvision==0.28.0+cpu
+typing_extensions==4.16.0
+tzdata==2026.6
