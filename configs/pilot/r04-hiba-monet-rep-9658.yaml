@@ -1,0 +1,48 @@
+design_revision: 4
+phase: pilot
+seeds:
+- 9658
+train_seeds:
+- 9651
+- 9652
+- 9653
+- 9654
+- 9655
+- 9656
+- 9657
+- 9658
+- 9659
+- 9660
+- 9661
+- 9662
+- 9663
+- 9664
+- 9665
+- 9666
+- 9667
+- 9668
+- 9669
+- 9670
+heads:
+- ERM
+- GRL
+fixed:
+  hidden_width: 64
+  epochs: 30
+  batch: 128
+  lr: 0.001
+  weight_decay: 0.0001
+  lambda_adv: 0.2
+  threshold: 0.5
+  n_folds: 5
+analysis:
+  alpha: 0.05
+  decision_width: 0.3
+  seed_share_max: 0.25
+  n_patient_boot: 2000
+  n_image_boot: 2000
+  n_two_stage_boot: 1000
+  boot_seed_base: 960000
+table_dir: ${TSF_RUNS}/prepared-r04-hiba-monet
+table_sha256: 58c796a0181031104f5dd3d58e8685725f63dd49557fb8ab76bc64ef25a28a37
+cell: hiba-monet
