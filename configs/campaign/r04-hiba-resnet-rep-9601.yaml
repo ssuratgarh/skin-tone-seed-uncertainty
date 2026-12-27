@@ -1,0 +1,48 @@
+design_revision: 5
+phase: campaign
+seeds:
+- 9601
+train_seeds:
+- 9621
+- 9622
+- 9623
+- 9624
+- 9625
+- 9626
+- 9627
+- 9628
+- 9629
+- 9630
+- 9631
+- 9632
+- 9633
+- 9634
+- 9635
+- 9636
+- 9637
+- 9638
+- 9639
+- 9640
+heads:
+- ERM
+- GRL
+fixed:
+  hidden_width: 64
+  epochs: 30
+  batch: 128
+  lr: 0.001
+  weight_decay: 0.0001
+  lambda_adv: 0.2
+  threshold: 0.5
+  n_folds: 5
+analysis:
+  alpha: 0.05
+  decision_width: 0.3
+  seed_share_max: 0.25
+  n_patient_boot: 2000
+  n_image_boot: 2000
+  n_two_stage_boot: 1000
+  boot_seed_base: 960000
+table_dir: ${TSF_RUNS}/prepared-r04-hiba-resnet
+table_sha256: a8b64a0245d95c54e455d6fd51d812992c43ec974514edccafd0c6a8003ee4fa
+cell: hiba-resnet
