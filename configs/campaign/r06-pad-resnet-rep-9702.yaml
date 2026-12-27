@@ -1,0 +1,48 @@
+design_revision: 6
+phase: campaign
+seeds:
+- 9702
+train_seeds:
+- 9721
+- 9722
+- 9723
+- 9724
+- 9725
+- 9726
+- 9727
+- 9728
+- 9729
+- 9730
+- 9731
+- 9732
+- 9733
+- 9734
+- 9735
+- 9736
+- 9737
+- 9738
+- 9739
+- 9740
+heads:
+- ERM
+- GRL
+fixed:
+  hidden_width: 64
+  epochs: 30
+  batch: 128
+  lr: 0.001
+  weight_decay: 0.0001
+  lambda_adv: 0.2
+  threshold: 0.5
+  n_folds: 5
+analysis:
+  alpha: 0.05
+  decision_width: 0.3
+  seed_share_max: 0.25
+  n_patient_boot: 2000
+  n_image_boot: 2000
+  n_two_stage_boot: 1000
+  boot_seed_base: 960000
+table_dir: ${TSF_RUNS}/prepared
+table_sha256: 214ac2f81f85f871e52e4044a29ec6bbeac20bedbd5c01b4db673639ba737176
+cell: pad-resnet
